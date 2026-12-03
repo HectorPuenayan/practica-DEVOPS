@@ -13,16 +13,34 @@ jobs:
       - name: Clonar repositorio
         uses: actions/checkout@v4
 
-      - name: Ejecutar comandos Linux y validaciones básicas
+      - name: Ejecutar comandos Linux y crear archivo de prueba
         run: |
           echo "Iniciando CI..."
 
           mkdir -p test-ci
-          cd test-ci
+          echo "Archivo creado desde pipeline CI" > test-ci/archivo.txt
 
-          echo "Archivo creado desde pipeline CI" > archivo.txt
-          cat archivo.txt
+          echo "Contenido del archivo:"
+          cat test-ci/archivo.txt
 
           echo "Verificando estructura del proyecto:"
-          ls -la ..
+          ls -la
+
+      - name: Verificar archivo de prueba
+        run: |
+          if [ -f "test-ci/archivo.txt" ]; then
+            echo "Validación exitosa: el archivo de prueba existe."
+          else
+            echo "Error: no se encontró el archivo de prueba."
+            exit 1
+          fi
+
+      - name: Validar existencia de README.md
+        run: |
+          if [ -f "README.md" ]; then
+            echo "Validación exitosa: README.md existe."
+          else
+            echo "Error: falta el archivo README.md."
+            exit 1
+          fi
 
